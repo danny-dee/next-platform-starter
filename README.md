@@ -1,43 +1,33 @@
-# Next.js on Netlify Platform Starter
+# Akada — pre-launch site
 
-[Live Demo](https://nextjs-platform-starter.netlify.app/)
+The study AI for every student. This repo is the **pre-launch site**: build the audience first, give them a free taste, then let them reserve a paid founding spot.
 
-A modern starter based on Next.js 16 (App Router), Tailwind, and [Netlify Core Primitives](https://docs.netlify.com/core/overview/#develop) (Edge Functions, Image CDN, Blob Store).
+## What's here
 
-In this site, Netlify Core Primitives are used both implictly for running Next.js features (e.g. Route Handlers, image optimization via `next/image`, and more) and also explicitly by the user code.
+| Page | Purpose |
+| --- | --- |
+| `/` | Landing page + waitlist (name, WhatsApp, what they study, school). Every sign-up gets a referral link (`/?ref=CODE`). |
+| `/mock` | **Free JAMB CBT mock** — 5 subjects × 15 original questions, countdown timer, question map, flag for review, auto-submit, instant grade, topic breakdown, explanations, and the *Founding Akada* reservation form. |
+| `/status?code=CODE` | A student checks how many friends joined with their link. |
+| `/admin?key=ADMIN_KEY` | Private launch dashboard: funnel numbers, top schools, top referrers, latest sign-ups, CSV downloads. |
 
-Implicit usage means you're using any Next.js functionality and everything "just works" when deployed - all the plumbing is done for you. Explicit usage is framework-agnostic and typically provides more features than what Next.js exposes.
+Data is stored in **Netlify Blobs** (no database to set up). Running locally with plain `npm run dev`, it falls back to JSON files in `.data/`.
 
-## Deploying to Netlify
+## Deploy on Netlify
 
-Click the button below to deploy this template to your Netlify account.
+1. In Netlify: **Add new site → Import from Git** and pick this repository/branch. Build settings come from `netlify.toml`.
+2. **Site configuration → Environment variables**: add `ADMIN_KEY` — a long random password (at least 12 characters). Without it, `/admin` stays locked.
+3. Deploy. Your dashboard is at `https://YOUR-SITE.netlify.app/admin?key=YOUR_ADMIN_KEY` — keep that link private, it shows phone numbers.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/next-platform-starter)
+## Before you announce it
 
-## Developing Locally
+- **Have a teacher review every mock question** in `data/jamb/index.js`. They are original questions written to the JAMB syllabus, not past questions. Fix anything they flag there.
+- The Founding Akada form only **reserves** a spot (no payment yet). When you're ready to collect money, add Paystack and message reservers from the admin CSV.
+- Add a short privacy note (what you collect — name, WhatsApp, school — and that you only use it to contact them about Akada).
 
-1. Clone this repository, then run `npm install` in its root directory.
+## Local development
 
-2. For the starter to have full functionality locally (e.g. edge functions, blob store), please ensure you have an up-to-date version of Netlify CLI. Run:
-
+```bash
+npm install
+ADMIN_KEY=some-long-local-key npm run dev
 ```
-npm install netlify-cli@latest -g
-```
-
-3. Link your local repository to the deployed Netlify site. This will ensure you're using the same runtime version for both local development and your deployed site.
-
-```
-netlify link
-```
-
-4. Then, run the Next.js development server via Netlify CLI:
-
-```
-netlify dev
-```
-
-If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
-
-## Resources
-
-- Check out the [Next.js on Netlify docs](https://docs.netlify.com/frameworks/next-js/overview/)
