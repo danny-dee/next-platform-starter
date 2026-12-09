@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--ink:#12201a;--paper:#f7f6f1;--brand:#0b6b3f;--forest:#0f2a1e;--forest2:#163626;--sun:#f2b33d;--mint:#e3efe7;--muted:#5a645e;--red:#c2410c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--forest)}
+body{font-family:Inter,sans-serif;color:var(--ink)}
+.g{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.03em}
+.scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:0 90px 260px;text-align:center}
+.a{opacity:0}
+@keyframes up{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes left{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(120px)}to{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(2.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes strike{from{width:0}to{width:104%}}
+@keyframes grow{from{width:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.card{background:#fff;border-radius:44px;box-shadow:0 40px 120px rgba(0,0,0,.35);text-align:left}
+.chip{display:inline-block;padding:22px 34px;border-radius:999px;font-weight:700;font-size:44px}
+.strike{position:relative;display:inline-block}
+.strike::after{content:'';position:absolute;left:-2%;top:52%;height:10px;background:var(--red);border-radius:5px;width:0;animation:strike .35s ease-out both;animation-delay:var(--sd)}
+.progress{position:absolute;left:0;top:0;height:12px;background:var(--sun);z-index:10}
+.brandmark{position:absolute;top:110px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:9}
+.brandmark .sq{width:72px;height:72px;border-radius:20px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font:700 44px 'Space Grotesk'}
+.brandmark .w{font:700 52px 'Space Grotesk';letter-spacing:-1px}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="brandmark" id="mark"><span class="sq" id="marksq">a</span><span class="w" id="markw" style="color:#fff">akada</span></div>
+
+<!-- S1 HOOK 0 - 3.4s -->
+<section class="scene" data-s="0" data-e="3400" style="background:var(--forest);color:#fff">
+  <div class="a g" data-in="100" data-k="slam" data-d="380" style="font-size:210px;font-weight:700;line-height:.95">JAMB<br><span style="color:var(--sun)">2027</span></div>
+  <div class="a g" data-in="900" data-k="up" style="font-size:96px;font-weight:700;margin-top:40px">is coming.</div>
+  <div class="a" data-in="1900" data-k="pop" style="margin-top:70px"><span class="chip" style="background:#fff;color:var(--ink);font-size:64px">Are you ready?</span></div>
+</section>
+
+<!-- S2 PAIN 3.4 - 7.4s -->
+<section class="scene" data-s="3400" data-e="7400" style="background:var(--paper);gap:56px">
+  <div class="a g" data-in="3500" data-k="left" style="font-size:84px;font-weight:700;line-height:1.05;white-space:nowrap"><span class="strike" style="--sd:4500ms">Reading all night.</span></div>
+  <div class="a g" data-in="4300" data-k="right" style="font-size:84px;font-weight:700;line-height:1.05;white-space:nowrap"><span class="strike" style="--sd:5300ms">Failing every mock.</span></div>
+  <div class="a g" data-in="5100" data-k="left" style="font-size:84px;font-weight:700;line-height:1.05;white-space:nowrap"><span class="strike" style="--sd:6100ms">No idea what to fix.</span></div>
+  <div class="a" data-in="6300" data-k="pop" style="font-size:64px;font-weight:600;color:var(--brand);margin-top:20px">There's a smarter way.</div>
+</section>
+
+<!-- S3 REVEAL 7.4 - 10.4s -->
+<section class="scene" data-s="7400" data-e="10400" style="background:var(--brand);color:#fff">
+  <div class="a" data-in="7450" data-k="fade" style="font-size:72px;font-weight:500;opacity:.9">Meet</div>
+  <div class="a" data-in="7900" data-k="pop" data-d="600" style="display:flex;align-items:center;gap:40px;margin:40px 0">
+    <span style="width:210px;height:210px;border-radius:56px;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;font:700 150px 'Space Grotesk'">a</span>
+    <span class="g" style="font-size:220px;font-weight:700">akada</span>
+  </div>
+  <div class="a" data-in="8700" data-k="up"><span class="chip" style="background:var(--sun);color:var(--ink);font-size:64px">Your study AI.</span></div>
+</section>
+
+<!-- S4 TYPE ANY SUBJECT 10.4 - 13.8s -->
+<section class="scene" data-s="10400" data-e="13800" style="background:var(--paper)">
+  <div class="a g" data-in="10450" data-k="up" style="font-size:112px;font-weight:700;line-height:1;margin-bottom:70px">Type <span style="background:var(--sun);padding:0 18px;border-radius:24px">any</span> subject.</div>
+  <div class="a card" data-in="10700" data-k="up" style="width:100%;padding:40px;display:flex;align-items:center;gap:28px">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#5a645e" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span id="typed" style="font-size:64px;font-weight:600;flex:1;min-height:80px"></span>
+    <span style="width:6px;height:72px;background:var(--brand)" id="caret"></span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:60px">
+    <span class="a chip" data-in="12300" data-k="pop" style="background:var(--mint);color:var(--brand)">Study notes</span>
+    <span class="a chip" data-in="12500" data-k="pop" style="background:var(--mint);color:var(--brand)">Practice</span>
+    <span class="a chip" data-in="12700" data-k="pop" style="background:var(--mint);color:var(--brand)">CBT mocks</span>
+  </div>
+</section>
+
+<!-- S5 CBT 13.8 - 17.4s -->
+<section class="scene" data-s="13800" data-e="17400" style="background:var(--forest);color:#fff">
+  <div class="a g" data-in="13850" data-k="up" style="font-size:104px;font-weight:700;line-height:1.02;margin-bottom:64px">Practise like the<br><span style="color:var(--sun)">real CBT.</span></div>
+  <div class="a card" data-in="14100" data-k="up" style="width:100%;padding:48px;color:var(--ink)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:36px">
+      <span style="font-size:40px;color:var(--muted)">JAMB · Biology</span>
+      <span id="timer" class="g" style="font-size:72px;font-weight:700;background:var(--paper);padding:10px 28px;border-radius:22px">9:59</span>
+    </div>
+    <div style="font-size:48px;font-weight:600;line-height:1.3;margin-bottom:34px">A tick feeding on a cow is an example of…</div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="font-size:42px;padding:24px 30px;border:3px solid #e2e5df;border-radius:24px">A · mutualism</div>
+      <div id="optC" style="font-size:42px;padding:24px 30px;border:3px solid #e2e5df;border-radius:24px">C · parasitism</div>
+    </div>
+    <div id="tiles" style="display:grid;grid-template-columns:repeat(8,1fr);gap:14px;margin-top:40px"></div>
+  </div>
+</section>
+
+<!-- S6 RESULTS 17.4 - 21.2s -->
+<section class="scene" data-s="17400" data-e="21200" style="background:var(--paper)">
+  <div class="a g" data-in="17450" data-k="up" style="font-size:104px;font-weight:700;line-height:1.02;margin-bottom:64px">Know <span style="color:var(--brand)">exactly</span><br>what to fix.</div>
+  <div class="a card" data-in="17700" data-k="up" style="width:100%;padding:52px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div style="font-size:38px;color:var(--muted)">Your result</div><div id="score" class="g" style="font-size:200px;font-weight:700;line-height:1">0%</div></div>
+      <span class="a" data-in="19300" data-k="pop" style="width:150px;height:150px;border-radius:40px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 96px 'Space Grotesk'">A</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:26px;margin-top:44px">
+      <div style="display:flex;align-items:center;gap:24px;font-size:38px"><span style="width:300px">Genetics</span><span style="flex:1;height:26px;background:#eceee9;border-radius:13px;overflow:hidden"><span class="bar" style="display:block;height:100%;width:92%;background:var(--brand);border-radius:13px;animation:grow 1s ease-out both;animation-delay:18200ms"></span></span></div>
+      <div style="display:flex;align-items:center;gap:24px;font-size:38px"><span style="width:300px">Ecology</span><span style="flex:1;height:26px;background:#eceee9;border-radius:13px;overflow:hidden"><span class="bar" style="display:block;height:100%;width:84%;background:var(--brand);border-radius:13px;animation:grow 1s ease-out both;animation-delay:18350ms"></span></span></div>
+      <div style="display:flex;align-items:center;gap:24px;font-size:38px"><span style="width:300px">Evolution</span><span style="flex:1;height:26px;background:#eceee9;border-radius:13px;overflow:hidden"><span class="bar" style="display:block;height:100%;width:45%;background:#d9822b;border-radius:13px;animation:grow 1s ease-out both;animation-delay:18500ms"></span></span></div>
+    </div>
+    <div class="a" data-in="19700" data-k="up" style="margin-top:40px;background:#fff6e3;border-radius:24px;padding:28px 32px;font-size:38px;line-height:1.35"><b>Next step:</b> revise Evolution, then retake.</div>
+  </div>
+</section>
+
+<!-- S7 TUTOR 21.2 - 24.8s -->
+<section class="scene" data-s="21200" data-e="24800" style="background:var(--ink);color:#fff">
+  <div class="a g" data-in="21250" data-k="up" style="font-size:100px;font-weight:700;line-height:1.02;margin-bottom:64px">Your own <span style="color:var(--sun)">AI tutor.</span><br>24/7.</div>
+  <div style="width:100%;display:flex;flex-direction:column;gap:28px;text-align:left">
+    <div class="a" data-in="21700" data-k="right" style="align-self:flex-end;max-width:82%;background:#24503a;border-radius:44px 44px 12px 44px;padding:32px 40px;font-size:46px">Why is option C correct?</div>
+    <div class="a" data-in="22500" data-k="left" style="max-width:88%;background:#1c3328;border-radius:44px 44px 44px 12px;padding:32px 40px;font-size:44px;line-height:1.35">The tick gains, the cow is harmed. That's <b style="color:var(--sun)">parasitism</b>.</div>
+    <div class="a" data-in="23300" data-k="right" style="align-self:flex-end;max-width:82%;background:#24503a;border-radius:44px 44px 12px 44px;padding:32px 40px;font-size:46px">Give me 10 more like this.</div>
+    <div class="a" data-in="23900" data-k="left" style="max-width:88%;background:#1c3328;border-radius:44px 44px 44px 12px;padding:32px 40px;font-size:44px">Done. Timer starts now.</div>
+  </div>
+</section>
+
+<!-- S8 EVERY STUDENT 24.8 - 27.6s -->
+<section class="scene" data-s="24800" data-e="27600" style="background:var(--brand);color:#fff">
+  <div class="a g" data-in="24850" data-k="up" style="font-size:112px;font-weight:700;line-height:1;margin-bottom:70px">For <span style="color:var(--sun)">every</span><br>student.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:26px;justify-content:center">
+    <span class="a chip" data-in="25200" data-k="pop" style="background:#fff;color:var(--ink);font-size:56px">JAMB</span>
+    <span class="a chip" data-in="25350" data-k="pop" style="background:#fff;color:var(--ink);font-size:56px">WAEC</span>
+    <span class="a chip" data-in="25500" data-k="pop" style="background:#fff;color:var(--ink);font-size:56px">NECO</span>
+    <span class="a chip" data-in="25650" data-k="pop" style="background:var(--sun);color:var(--ink);font-size:56px">GST 101</span>
+    <span class="a chip" data-in="25800" data-k="pop" style="background:var(--sun);color:var(--ink);font-size:56px">BIO 201</span>
+    <span class="a chip" data-in="25950" data-k="pop" style="background:var(--sun);color:var(--ink);font-size:56px">MTH 202</span>
+    <span class="a chip" data-in="26100" data-k="pop" style="background:#fff;color:var(--ink);font-size:56px">ICAN</span>
+    <span class="a chip" data-in="26250" data-k="pop" style="background:#fff;color:var(--ink);font-size:56px">Any topic</span>
+  </div>
+</section>
+
+<!-- S9 CTA 27.6 - 32s -->
+<section class="scene" data-s="27600" data-e="32000" style="background:var(--forest);color:#fff">
+  <div class="a g" data-in="27650" data-k="slam" data-d="420" style="font-size:132px;font-weight:700;line-height:1">Everybody<br>fit be</div>
+  <div class="a g" data-in="28150" data-k="pop" data-d="600" style="font-size:190px;font-weight:700;margin:20px 0 70px"><span style="background:var(--sun);color:var(--ink);padding:0 34px;border-radius:44px">Akada.</span></div>
+  <div class="a" data-in="29000" data-k="up" style="background:#fff;color:var(--ink);border-radius:40px;padding:44px 56px;width:100%">
+    <div class="g" style="font-size:70px;font-weight:700;line-height:1.05">Take the FREE<br>JAMB mock now</div>
+    <div style="font-size:42px;color:var(--muted);margin-top:16px">Link in bio · No sign-up</div>
+  </div>
+  <div class="a" data-in="29900" data-k="pop" id="limited" style="margin-top:50px"><span class="chip" style="background:var(--sun);color:var(--ink);font-size:52px">Founding spots are limited</span></div>
+</section>
+
+<script>
+const TOTAL = 32000;
+const scenes = [...document.querySelectorAll('.scene')];
+document.querySelectorAll('[data-in]').forEach(el => {
+  const d = el.dataset.d || 500;
+  el.style.animation = `${el.dataset.k} ${d}ms cubic-bezier(.2,.8,.2,1) ${el.dataset.in}ms both`;
+});
+// question map tiles
+const tiles = document.getElementById('tiles');
+for (let i = 0; i < 16; i++) { const t = document.createElement('span'); t.style.cssText = 'height:56px;border-radius:14px;background:#f7f6f1'; tiles.appendChild(t); }
+const words = ['GST 101', 'JAMB Biology', 'ICAN'];
+function typedAt(t) {
+  const lt = t - 10900; if (lt < 0) return '';
+  const per = 60, hold = 420; let acc = 0;
+  for (let w = 0; w < words.length; w++) {
+    const word = words[w]; const dur = word.length * per + hold;
+    if (lt < acc + dur || w === words.length - 1) { return word.slice(0, Math.min(word.length, Math.floor((lt - acc) / per) + 1)); }
+    acc += dur;
+  }
+}
+const ease = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+window.seek = (t) => {
+  for (const s of scenes) s.style.display = (t >= +s.dataset.s && t < +s.dataset.e) ? 'flex' : 'none';
+  document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; });
+  document.getElementById('progress').style.width = (t / TOTAL * 100) + '%';
+  // brand mark: hidden on reveal & CTA (logo already big), dark text on light scenes
+  const light = (t >= 3400 && t < 7400) || (t >= 10400 && t < 13800) || (t >= 17400 && t < 21200);
+  document.getElementById('mark').style.opacity = ((t >= 7400 && t < 10400) || t >= 27600 || t < 3400) ? 0 : 1;
+  document.getElementById('markw').style.color = light ? '#12201a' : '#fff';
+  const green = t >= 24800 && t < 27600; const sq = document.getElementById('marksq');
+  sq.style.background = green ? '#fff' : '#0b6b3f'; sq.style.color = green ? '#0b6b3f' : '#fff';
+  document.getElementById('typed').textContent = typedAt(t);
+  document.getElementById('caret').style.opacity = Math.floor(t / 400) % 2 ? 0.2 : 1;
+  // timer counts down fast for drama
+  const secs = Math.max(0, 599 - Math.floor(Math.max(0, t - 14100) / 1000 * 9));
+  document.getElementById('timer').textContent = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
+  const pick = t > 15600; const c = document.getElementById('optC');
+  c.style.borderColor = pick ? '#0b6b3f' : '#e2e5df'; c.style.background = pick ? '#e3efe7' : '#fff';
+  [...tiles.children].forEach((el, i) => { const on = t > 14600 + i * 140; el.style.background = on ? (i % 7 === 5 ? '#f2b33d' : '#0b6b3f') : '#f7f6f1'; });
+  document.getElementById('score').textContent = Math.round(ease((t - 17900) / 1300) * 82) + '%';
+  const lim = document.getElementById('limited'); if (t > 30500) lim.firstElementChild.style.transform = `scale(${1 + 0.05 * Math.sin((t - 30500) / 160)})`;
+};
+window.TOTAL = TOTAL;
+seek(0);
+</script>
+</body>
+</html>
